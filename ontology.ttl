@@ -1,0 +1,189 @@
+@prefix : <http://example.org/schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Ontology
+#################################################################
+
+:Ontology rdf:type owl:Ontology .
+
+#################################################################
+# Classes
+#################################################################
+
+:Barrier            rdf:type owl:Class .
+:CognitiveLevel     rdf:type owl:Class .
+:DifficultyLevel    rdf:type owl:Class .
+:Domain             rdf:type owl:Class .
+:ExerciseType       rdf:type owl:Class .
+:Job                rdf:type owl:Class .
+:KeyConcept         rdf:type owl:Class .
+:LearningObjective  rdf:type owl:Class .
+:Simplified         rdf:type owl:Class .
+:Skill              rdf:type owl:Class .
+:Subject            rdf:type owl:Class .
+:TaskType           rdf:type owl:Class .
+:Task               rdf:type owl:Class .
+:Topic              rdf:type owl:Class .
+
+#################################################################
+# Datatype Properties
+#################################################################
+
+# Barrier
+:barrierName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Barrier ;
+    rdfs:range xsd:string .
+
+# CognitiveLevel
+:cognitiveLevelName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CognitiveLevel ;
+    rdfs:range xsd:string .
+
+# DifficultyLevel
+:difficultyLevelName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :DifficultyLevel ;
+    rdfs:range xsd:string .
+
+# Domain
+:domainName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Domain ;
+    rdfs:range xsd:string .
+
+# ExerciseType
+:exerciseTypeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ExerciseType ;
+    rdfs:range xsd:string .
+
+# Job
+:jobName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Job ;
+    rdfs:range xsd:string .
+
+# KeyConcept
+:keyConceptName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :KeyConcept ;
+    rdfs:range xsd:string .
+
+# LearningObjective
+:learningObjectiveName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :LearningObjective ;
+    rdfs:range xsd:string .
+
+# Simplified
+:simplifiedTaskId rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Simplified ;
+    rdfs:range xsd:string .
+
+:simplifiedText rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Simplified ;
+    rdfs:range xsd:string .
+
+:simplifiedTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Simplified ;
+    rdfs:range xsd:string .
+
+# Skill
+:skillName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Skill ;
+    rdfs:range xsd:string .
+
+# Subject
+:subjectName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Subject ;
+    rdfs:range xsd:string .
+
+# TaskType
+:taskTypeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TaskType ;
+    rdfs:range xsd:string .
+
+# Task
+:taskDomain rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Task ;
+    rdfs:range xsd:string .
+
+:taskId rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Task ;
+    rdfs:range xsd:string .
+
+:taskText rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Task ;
+    rdfs:range xsd:string .
+
+# Topic
+:topicName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Topic ;
+    rdfs:range xsd:string .
+
+#################################################################
+# Object Properties
+#################################################################
+
+# BELONGS_TO_DOMAIN
+:belongsToDomain rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Domain .
+
+# BELONGS_TO_JOB
+:belongsToJob rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Job .
+
+# HAS_BARRIER
+:hasBarrier rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Barrier .
+
+# HAS_COGNITIVE_LEVEL
+:hasCognitiveLevel rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :CognitiveLevel .
+
+# HAS_DIFFICULTY_LEVEL
+:hasDifficultyLevel rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :DifficultyLevel .
+
+# HAS_EXERCISE_TYPE
+:hasExerciseType rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :ExerciseType .
+
+# HAS_KEY_CONCEPT
+:hasKeyConcept rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :KeyConcept .
+
+# HAS_LEARNING_OBJECTIVE
+:hasLearningObjective rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :LearningObjective .
+
+# HAS_SIMPLIFIED_VERSION
+:hasSimplifiedVersion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Simplified .
+
+# HAS_SUBJECT
+:hasSubject rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Subject .
+
+# HAS_TASK_TYPE
+:hasTaskType rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :TaskType .
+
+# HAS_TOPIC
+:hasTopic rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Topic .
+
+# REQUIRES_SKILL
+:requiresSkill rdf:type owl:ObjectProperty ;
+    rdfs:domain :Task ;
+    rdfs:range :Skill .
