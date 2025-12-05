@@ -1,0 +1,65 @@
+# SparQL query for Hybrid-Graph RAG
+
+## find seed tasks
+    PREFIX ex: <{self.NS}>
+    SELECT DISTINCT ?task ?taskId ?originalText ?simp ?simplText WHERE {{
+        {values_block}
+        ?task {self.task_id_pred} ?taskId .
+        FILTER(?taskId = ?seedId)
+        {text_optionals}
+        OPTIONAL {{
+            ?task {self.has_simplified_pred} ?simp .
+            {simpl_text_optionals}
+        }}
+    }}
+    LIMIT {len(seed_ids) * self.max_nodes_per_seed}
+
+
+## expand 1-hop
+    PREFIX ex: <{self.NS}>
+    SELECT DISTINCT ?neighbor ?neighborId ?neighborText ?simp ?simplText WHERE {{
+        {values_block}
+        {{
+            ?seedTask ?p ?neighbor .
+        }} UNION {{
+            ?neighbor ?p ?seedTask .
+        }}
+        OPTIONAL {{ ?neighbor {self.task_id_pred} ?neighborId . }}
+        {text_optionals}
+        OPTIONAL {{
+            ?neighbor {self.has_simplified_pred} ?simp .
+            {simpl_text_optionals}
+        }}
+        # only keep neighbors that have a taskId literal (i.e., are tasks)
+        FILTER(bound(?neighborId))
+    }}
+    LIMIT {self.max_nodes_per_seed * len(seed_task_uris)}
+
+
+## expand 2-hop
+    PREFIX ex: <{self.NS}>
+    SELECT DISTINCT ?n2 ?n2Id ?n2Text ?simp ?simplText WHERE {{
+        {values_block}
+        # first hop (seedTask <-> n1)
+        {{
+            ?seedTask ?p1 ?n1 .
+        }} UNION {{
+            ?n1 ?p1 ?seedTask .
+        }}
+        # second hop (n1 <-> n2)
+        {{
+            ?n1 ?p2 ?n2 .
+        }} UNION {{
+            ?n2 ?p2 ?n1 .
+        }}
+        # avoid trivial cycles: n2 not equal to seedTask or n1
+        FILTER(?n2 != ?seedTask && ?n2 != ?n1)
+        OPTIONAL {{ ?n2 {self.task_id_pred} ?n2Id . }}
+        {text_optionals}
+        OPTIONAL {{
+            ?n2 {self.has_simplified_pred} ?simp .
+            {simpl_text_optionals}
+        }}
+        FILTER(bound(?n2Id))
+    }}
+    LIMIT {self.max_nodes_per_seed * len(seed_task_uris)}
